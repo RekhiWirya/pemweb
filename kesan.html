@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="id">
+
+
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Kesan & Pesan</title>
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+        .judulnih {
+            width: 300%;
+            max-width: 300px;
+            height: auto;
+            border-radius: 0%;
+            object-fit: cover;
+            display: block;
+            margin: 0% auto
+        }
+    </style>
+
+</head>
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        document.body.classList.add("blur-in"); // ganti sesuai animasi
+
+        const links = document.querySelectorAll("nav a");
+        links.forEach(link => {
+            link.addEventListener("click", function(e) {
+                e.preventDefault();
+                const href = this.href;
+
+                // hapus animasi supaya ada efek keluar
+                document.body.classList.remove("blur-in"); // ganti sesuai animasi
+
+                setTimeout(() => {
+                    window.location.href = href;
+                }, 600);
+            });
+        });
+    });
+</script>
+
+
+
+
+<body>
+    <header>
+        <img class="judulnih" src="kesandanpesan.png" alt="Foto Profil">
+    </header>
+
+    <nav>
+        <a href="index.html">Profil</a>
+        <a href="belajar.html">Belajar</a>
+        <a href="kesan.html">Kesan & Pesan</a>
+    </nav>
+
+    <main>
+        <main>
+            <section>
+                <h2>Kesan dan Pesan</h2>
+                <img src="suratkesan.jpg" alt="Poster Kesan" class="poster">
+                <img src="suratpesan.jpg" alt="Poster Pesan" class="poster">
+            </section>
+        </main>
+
+    </main>
+
+    <div class="music-player">
+        <audio id="bg-music" controls autoplay loop>
+        <source src="lagunih.mp3" type="audio/mpeg">
+    </audio>
+    </div>
+
+
+    <footer>
+        <p>© 2025 — Website Kesan & Pesan</p>
+    </footer>
+
+    <script>
+        const music = document.getElementById("bg-music");
+
+        window.addEventListener("load", () => {
+            const lastTime = localStorage.getItem("musicTime");
+            if (lastTime) {
+                music.currentTime = lastTime;
+            }
+            music.play();
+        });
+
+        window.addEventListener("beforeunload", () => {
+            localStorage.setItem("musicTime", music.currentTime);
+        });
+    </script>
+
+</body>
+
+</html>
